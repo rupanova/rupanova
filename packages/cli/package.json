@@ -1,0 +1,33 @@
+{
+  "name": "rupanova",
+  "version": "0.0.0",
+  "description": "Copy Rupanova React Native components into your app.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rupanova/rupanova.git",
+    "directory": "packages/cli"
+  },
+  "type": "module",
+  "bin": {
+    "rupanova": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsup": "^8.5.1"
+  }
+}
