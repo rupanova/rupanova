@@ -55,7 +55,7 @@ pnpm --filter example start
 - One component per file: `registry/<group>/<kebab-name>.tsx`; export the component and its props type.
 - Style with NativeWind `className`; accept a `className` prop for overrides.
 - Variants and sizes come from one variants map (`class-variance-authority`), never if/else chains.
-- Colours, spacing and radius come from theme tokens only. No hard-coded hex.
+- Colours, spacing and radius come from theme tokens only. No hard-coded hex. Tokens live in `packages/core/src/tokens.ts` and become classes such as `bg-primary`, `text-muted-foreground`, `rounded-lg` and `min-h-touch`. Use `useTheme().colors` only where `className` can't reach.
 - Must look right in light and dark mode.
 - Accessible: `accessibilityRole`, `accessibilityLabel`, `accessibilityState`; touch targets ≥ 44 pt.
 - Minimal dependencies; list every npm dependency in the registry entry.

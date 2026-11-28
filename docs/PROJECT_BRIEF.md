@@ -241,5 +241,6 @@ Claude Code updates this table after each task, newest first.
 
 | Date | Phase | Done | Next |
 | --- | --- | --- | --- |
+| 2026-11-28 | 0 | Foundation built (`phase-0/foundation`): pnpm (hoisted) + Turborepo, ESLint 9 flat (`eslint-config-expo`), Prettier, strict TS; `@rupanova/core` (tokens, Tailwind preset, `ThemeProvider` via NativeWind `vars()`, `useTheme`, `cn`); CLI skeleton (commander + tsup); empty registry; `apps/example` on Expo SDK 58 + NativeWind 4.2.7 + expo-router with home list and theme toggle; CI lint + typecheck. Android bundle, lint, typecheck and expo-doctor pass | Owner: run the app in Expo Go and test the toggle (Phase 0 exit). Then Phase 1: Text |
 | 2026-11-28 | Setup | Bootstrap: `CLAUDE.md`, `.claude/skills/new-component/SKILL.md`, Expo MCP added (needs login), reference study above | Owner: restart session and log in to Expo + context7 MCP. Then bootstrap task 5: Phase 0 plan |
 | 2026-11-28 | Setup | GitHub org + repo `rupanova/rupanova` (MIT, README, Node .gitignore); npm org `@rupanova`; Expo account; repo cloned on Windows | Bootstrap tasks, then Phase 0 |
