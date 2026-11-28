@@ -227,10 +227,19 @@ Rupanova is MIT. shadcn/ui, Tailwind CSS, NativeWind, React Native Reusables and
 - Turborepo React Native starter: `npx create-turbo@latest -e with-react-native-web`
 - Claude Code docs: https://code.claude.com/docs
 
+## Reference study: what to reuse (bootstrap task 4)
+
+- **Theming, like shadcn:** HSL CSS variables under `:root` and `.dark:root` in `global.css`, mapped into `tailwind.config.js` colours with `presets: [require('nativewind/preset')]`. Set `inlineRem: 16` in `metro.config.js`. A TS mirror in `lib/theme.ts` for non-className uses such as the navigation theme. Our `@rupanova/core` tokens should produce exactly this.
+- **Component pattern:** `cva` variants plus `cn()` (clsx + tailwind-merge), over plain `Pressable`. A second `cva` for the label is passed through a `TextClassContext` provider, so a `<Text>` inside a `<Button>` inherits the variant's text style. Build Text first; it is the foundation that Button relies on.
+- **Own CLI, shadcn-compatible data:** RNR ships its own CLI (`init`, `add`, `doctor`) rather than wrapping the shadcn CLI, and keeps a shadcn-style `components.json` for aliases. We do the same (`rupanova.config.json`). A `doctor`-style check of NativeWind, Metro and aliases is worth adding to `init`.
+- **Registry schema:** the root `registry.json` has `$schema`, `name`, `homepage` and `items`. Each item has `name`, `type`, `title`, `description`, `dependencies` (supports `name@version`), `registryDependencies`, `files[]` (`path`, `type`, `target`), `categories`, `docs` and `meta`. Use `registry:ui` for components and `registry:block` for screens. `registryDependencies` can hold bare names, URLs or `owner/repo/item`; we resolve bare names inside our own registry.
+- **Monorepo shape:** pnpm + Turborepo, with `apps/{cli,docs,showcase}` and `packages/registry/src/{nativewind,uniwind}`. Our brief's split (`packages/cli` published, `registry/` at root, `apps/example`) is equivalent. Portals (`@rn-primitives/portal` + `<PortalHost />`) are worth reusing later for Toast, Modal and bottom sheet.
+
 ## Status log
 
 Claude Code updates this table after each task, newest first.
 
 | Date | Phase | Done | Next |
 | --- | --- | --- | --- |
+| 2026-11-28 | Setup | Bootstrap: `CLAUDE.md`, `.claude/skills/new-component/SKILL.md`, Expo MCP added (needs login), reference study above | Owner: restart session and log in to Expo + context7 MCP. Then bootstrap task 5: Phase 0 plan |
 | 2026-11-28 | Setup | GitHub org + repo `rupanova/rupanova` (MIT, README, Node .gitignore); npm org `@rupanova`; Expo account; repo cloned on Windows | Bootstrap tasks, then Phase 0 |
