@@ -1,0 +1,9 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+allowBuilds:
+  esbuild: true
+
+# Expo recommends hoisted installs for React Native libraries that break under isolation.
+nodeLinker: hoisted
