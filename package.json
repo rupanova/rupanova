@@ -1,0 +1,24 @@
+{
+  "name": "rupanova-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.6.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "eslint .",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.5.14",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3"
+  }
+}
